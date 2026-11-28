@@ -1,85 +1,188 @@
+
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#071126">
-  <title>ZIP TEACHER AI</title>
-  <style>
-    :root{--bg:#050b19;--panel:#0d1930;--panel2:#102344;--line:#1b3b70;--blue:#1685ff;--cyan:#32d9ff;--muted:#9db2d3;--white:#f4f8ff}
-    *{box-sizing:border-box} body{margin:0;background:radial-gradient(ellipse at 50% -15%,#123a78 0%,#071126 42%,#030712 100%);color:var(--white);font-family:Inter,Arial,sans-serif;min-height:100vh}
-    .app{max-width:520px;margin:auto;min-height:100vh;padding:18px 16px 96px}
-    header{display:flex;align-items:center;gap:12px;padding:12px 2px 20px}
-    .logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,#167cff,#5529d9);display:grid;place-items:center;font-size:22px;box-shadow:0 0 25px #167cff55}
-    h1{font-size:19px;margin:0;letter-spacing:.5px} .sub{font-size:11px;color:var(--muted);margin-top:4px;letter-spacing:1.4px}
-    .hero{border:1px solid #2462b5;border-radius:24px;padding:22px;background:linear-gradient(135deg,#0b2d63,#101c46 60%,#25165a);box-shadow:0 12px 38px #001c4d88;position:relative;overflow:hidden}
-    .hero:after{content:"✦";position:absolute;right:22px;top:18px;font-size:70px;color:#5ebcff33}
-    .eyebrow{font-size:11px;color:#8fdcff;letter-spacing:1.5px}.hero h2{font-size:25px;line-height:1.2;margin:10px 0}.hero p{color:#c4d8f5;font-size:13px;line-height:1.5;margin:0 0 18px}
-    .progressline{height:7px;background:#ffffff20;border-radius:20px;overflow:hidden}.progressline span{display:block;width:18%;height:100%;background:linear-gradient(90deg,#28c8ff,#6d7bff);border-radius:20px}
-    .progressmeta{display:flex;justify-content:space-between;color:#c3d8f3;font-size:11px;margin-top:8px}
-    .sectionhead{display:flex;align-items:center;justify-content:space-between;margin:24px 2px 12px}.sectionhead h3{font-size:16px;margin:0}.sectionhead small{color:var(--muted)}
-    .subjects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
-    .subject{border:1px solid var(--line);border-radius:18px;padding:15px;background:linear-gradient(145deg,#102344,#09152b);min-height:112px;text-align:left;color:var(--white);cursor:pointer;transition:.15s}
-    .subject:active{transform:scale(.98)}.subject .emoji{font-size:25px}.subject b{display:block;margin-top:9px;font-size:13px}.subject small{display:block;color:var(--muted);margin-top:4px}
-    .math{border-color:#167dff}.english{border-color:#149d91}.comp{border-color:#7956d9}.history{border-color:#c47a27}.native{border-color:#0d9fb5}
-    .wide{grid-column:span 2}
-    .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:17px}.action{border:1px solid #2357a0;background:#0d2142;color:white;border-radius:15px;padding:14px 10px;font-weight:700;cursor:pointer}.action.primary{grid-column:span 2;background:linear-gradient(100deg,#087cff,#214bd7);border:0;box-shadow:0 7px 24px #087cff44}
-    .panel{display:none;border:1px solid var(--line);background:#0b1730;border-radius:20px;padding:17px;margin-top:16px}.panel.active{display:block}.panel h3{margin:0 0 8px;font-size:18px}.panel p{color:#bdcde5;font-size:13px;line-height:1.5}
-    .lesson{display:flex;justify-content:space-between;align-items:center;border:1px solid #1c3c70;background:#0e2040;padding:13px;border-radius:14px;margin-top:9px;font-size:13px}.pill{font-size:10px;color:#6de7bd;background:#0e493d;padding:5px 8px;border-radius:20px}
-    .bottom{position:fixed;bottom:0;left:0;right:0;background:#071126ed;backdrop-filter:blur(14px);border-top:1px solid #18345f;display:flex;justify-content:center;z-index:5}.nav{width:min(520px,100%);display:flex;justify-content:space-around;padding:10px 6px 13px}.nav button{background:none;border:0;color:#8fa7cb;font-size:11px;cursor:pointer}.nav button span{display:block;font-size:19px;margin-bottom:4px}.nav button.active{color:#39bfff}
-    .note{font-size:11px;color:#7f97bc;text-align:center;margin:20px 0}
-    @media(min-width:600px){.app{padding-top:28px}.hero h2{font-size:29px}}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZIP TEACHER AI</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root {
+  --bg:#101a2e;
+  --panel:#1a2943;
+  --panel2:#223653;
+  --blue:#3194ff;
+  --cyan:#48d9ff;
+  --white:#ffffff;
+  --muted:#c1d0e5;
+  --line:#344c6d;
+  --green:#42d69b;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:linear-gradient(145deg,#14233c,#0d172a);
+  color:var(--white);
+  font-family:Arial,sans-serif;
+  min-height:100vh;
+}
+.app{max-width:850px;margin:auto;padding:22px 18px 100px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+.logo{font-size:23px;font-weight:900;letter-spacing:1px}
+.logo span{color:var(--cyan)}
+.status{font-size:12px;color:var(--green);background:#173e3a;padding:8px 12px;border-radius:20px}
+.hero{
+  background:linear-gradient(120deg,#1764bd,#243f86);
+  border:1px solid #4c83d0;
+  border-radius:22px;padding:24px;margin-bottom:25px;
+  box-shadow:0 12px 35px #0004;
+}
+.hero small{color:#dceaff;font-size:14px}
+.hero h1{font-size:27px;margin:12px 0}
+.hero p{color:#e1edff;line-height:1.6;font-size:15px}
+.progress-title{display:flex;justify-content:space-between;margin:22px 0 9px;font-size:13px}
+.progress{height:9px;background:#ffffff40;border-radius:20px;overflow:hidden}
+.progress div{height:100%;width:0%;background:var(--cyan);border-radius:20px}
+.section-title{font-size:20px;margin:25px 0 15px}
+.subjects{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.subject{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:17px;padding:17px;cursor:pointer;
+  transition:.2s;min-height:125px;
+}
+.subject:active{transform:scale(.97)}
+.subject:hover{border-color:var(--blue);background:var(--panel2)}
+.subject .emoji{font-size:27px;margin-bottom:12px}
+.subject h3{font-size:16px;margin-bottom:7px}
+.subject p{font-size:13px;color:var(--muted)}
+.subject .points{color:var(--cyan);font-size:12px;margin-top:9px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.action{
+  padding:16px;border-radius:15px;border:1px solid var(--line);
+  background:var(--panel2);color:white;font-size:15px;font-weight:bold;
+  cursor:pointer;
+}
+.action.primary{background:linear-gradient(110deg,#1676e8,#2462d0);border:0}
+.action:active{transform:scale(.98)}
+.panel{
+  display:none;background:var(--panel);border:1px solid var(--line);
+  border-radius:18px;padding:20px;margin-top:20px;
+}
+.panel h2{font-size:21px;margin-bottom:12px}
+.panel p{color:var(--muted);font-size:14px;line-height:1.7}
+.panel button{
+  margin-top:18px;padding:12px 18px;border:0;border-radius:11px;
+  background:var(--blue);color:white;font-weight:bold;cursor:pointer
+}
+.bottom{
+  position:fixed;bottom:0;left:0;right:0;
+  background:#111e33f5;border-top:1px solid var(--line);
+  display:flex;justify-content:center;gap:10px;padding:13px 8px;
+  backdrop-filter:blur(12px)
+}
+.bottom button{
+  background:transparent;border:0;color:var(--muted);
+  font-size:13px;padding:9px 12px;cursor:pointer
+}
+.bottom button.active{color:var(--cyan);font-weight:bold}
+footer{text-align:center;color:#a9bad2;font-size:12px;margin-top:30px}
+@media(max-width:480px){
+  .app{padding:18px 13px 95px}
+  .hero h1{font-size:23px}
+  .subjects{gap:10px}
+  .subject{padding:14px;min-height:120px}
+  .subject h3{font-size:14px}
+  .bottom{gap:0}
+  .bottom button{font-size:12px;padding:9px 8px}
+}
+</style>
 </head>
 <body>
 <div class="app">
-  <header><div class="logo">🎓</div><div><h1>ZIP TEACHER AI</h1><div class="sub">SHAXSIY TA'LIM PLATFORMASI</div></div></header>
-  <main id="home">
-    <section class="hero">
-      <div class="eyebrow">SENING MAQSADING — 189 BALL</div>
-      <h2>Bilim — kelajak kalitidir!</h2>
-      <p>Maktab mavzulari, DTM tayyorgarligi va AI ustoz — barchasi bitta joyda.</p>
-      <div class="progressline"><span></span></div><div class="progressmeta"><span>O‘quv rejang</span><b>18% boshlang‘ich</b></div>
-    </section>
-    <div class="sectionhead"><h3>Fanlaring</h3><small>5 ta yo‘nalish</small></div>
-    <section class="subjects">
-      <button class="subject math" onclick="openSubject('Asosiy matematika','93 ball','📐')"><span class="emoji">📐</span><b>Matematika</b><small>Asosiy fan · 93 ball</small></button>
-      <button class="subject english" onclick="openSubject('Ingliz tili','63 ball','🇬🇧')"><span class="emoji">🇬🇧</span><b>Ingliz tili</b><small>Asosiy fan · 63 ball</small></button>
-      <button class="subject comp" onclick="openSubject('Majburiy matematika','11 ball','🔢')"><span class="emoji">🔢</span><b>Majburiy matematika</b><small>Majburiy fan · 11 ball</small></button>
-      <button class="subject history" onclick="openSubject('Tarix','11 ball','🏛️')"><span class="emoji">🏛️</span><b>Tarix</b><small>Majburiy fan · 11 ball</small></button>
-      <button class="subject native wide" onclick="openSubject('Ona tili','11 ball','✍️')"><span class="emoji">✍️</span><b>Ona tili</b><small>Majburiy fan · 11 ball</small></button>
-    </section>
-    <section class="actions">
-      <button class="action primary" onclick="showPanel('study')">🚀 Darsni boshlash</button>
-      <button class="action" onclick="showPanel('tests')">📝 Testlar</button>
-      <button class="action" onclick="showPanel('stats')">📊 Natijalarim</button>
-    </section>
-  </main>
-  <section id="subjectPanel" class="panel">
-    <div class="eyebrow">FAN BO‘LIMI</div><h3 id="subjectTitle">Matematika</h3><p id="subjectScore">93 ball</p>
-    <div class="lesson">📚 Maktabda o‘tilayotgan mavzu <span class="pill">O‘rganish</span></div>
-    <div class="lesson">🎯 DTM mavzulari <span class="pill">Tayyorgarlik</span></div>
-    <div class="lesson">🌱 Noldan o‘rganish <span class="pill">Boshlash</span></div>
-    <div class="lesson">🧠 AI ustoz bilan suhbat <span class="pill">AI</span></div>
-    <button class="action primary" style="width:100%;margin-top:14px" onclick="alert('Keyingi bosqichda bu bo‘lim AI ustoz bilan ulanadi.')">Darsni boshlash →</button>
+  <header>
+    <div class="logo">ZIP <span>TEACHER AI</span></div>
+    <div class="status">● AI PLATFORM</div>
+  </header>
+
+  <section class="hero">
+    <small>SHAXSIY TA'LIM PLATFORMASI</small>
+    <h1>Bilim sari birinchi qadam!</h1>
+    <p>O‘rganing, mashq qiling va maqsadingizga yaqinlashing. ZIP TEACHER AI sizga yordam beradi.</p>
+    <div class="progress-title">
+      <span>O‘quv jarayoni</span><b>0%</b>
+    </div>
+    <div class="progress"><div></div></div>
   </section>
-  <section id="study" class="panel"><h3>📚 Darslar</h3><p>Bu yerda maktabda hozir o‘tilayotgan mavzular, DTM bo‘limlari va noldan o‘rganish yo‘nalishlari joylashadi.</p></section>
-  <section id="tests" class="panel"><h3>📝 Bilimni tekshirish</h3><p>Fan tanlab, diagnostika yoki imtihon uslubidagi testni boshlash mumkin bo‘ladi.</p></section>
-  <section id="stats" class="panel"><h3>📊 Natijalarim</h3><p>O‘zlashtirilgan mavzular, test natijalari va rivojlanish statistikasi shu yerda ko‘rsatiladi.</p></section>
-  <p class="note">ZIP TEACHER AI · Dastlabki Mini App maketi</p>
+
+  <h2 class="section-title">📚 Fanlarni tanlang</h2>
+  <div class="subjects">
+    <div class="subject" onclick="openSubject('Matematika','Asosiy matematika — 93 ball. Mavzularni o‘rganing va masalalar yeching.')">
+      <div class="emoji">📐</div><h3>Matematika</h3>
+      <p>Asosiy fan</p><div class="points">93 BALL</div>
+    </div>
+    <div class="subject" onclick="openSubject('Ingliz tili','Ingliz tilini grammatika, lug‘at va amaliy mashqlar orqali o‘rganing.')">
+      <div class="emoji">🌍</div><h3>Ingliz tili</h3>
+      <p>Asosiy fan</p><div class="points">63 BALL</div>
+    </div>
+    <div class="subject" onclick="openSubject('Majburiy matematika','Majburiy matematika bo‘yicha mavzular va mashqlar.')">
+      <div class="emoji">🧮</div><h3>Majburiy matematika</h3>
+      <p>Majburiy fan</p><div class="points">11 BALL</div>
+    </div>
+    <div class="subject" onclick="openSubject('Tarix','Tarixiy davrlar, muhim sanalar va test topshiriqlarini o‘rganing.')">
+      <div class="emoji">🏛️</div><h3>Tarix</h3>
+      <p>Majburiy fan</p><div class="points">11 BALL</div>
+    </div>
+    <div class="subject" onclick="openSubject('Ona tili','Ona tili grammatikasi va savodxonlik mashqlari.')">
+      <div class="emoji">📖</div><h3>Ona tili</h3>
+      <p>Majburiy fan</p><div class="points">11 BALL</div>
+    </div>
+  </div>
+
+  <h2 class="section-title">⚡ Tezkor bo‘limlar</h2>
+  <div class="actions">
+    <button class="action primary" onclick="showPanel('Darsni boshlash','Fan tanlang va o‘rganmoqchi bo‘lgan mavzuingizni belgilang.')">📚 Darsni boshlash</button>
+    <button class="action" onclick="showPanel('Testlar','Bilimingizni tekshirish uchun testlar bo‘limi.')">📝 Testlar</button>
+    <button class="action" onclick="showPanel('Natijalar','O‘quv natijalari va rivojlanish statistikasi shu yerda ko‘rsatiladi.')">📊 Natijalar</button>
+    <button class="action" onclick="showPanel('Yordam','ZIP TEACHER AI yordam bo‘limi.')">💬 Yordam</button>
+  </div>
+
+  <div class="panel" id="panel">
+    <h2 id="panelTitle"></h2>
+    <p id="panelText"></p>
+    <button onclick="closePanel()">Yopish</button>
+  </div>
+
+  <footer>ZIP TEACHER AI · YOUR PERSONAL AI TEACHER</footer>
 </div>
-<div class="bottom"><nav class="nav">
-  <button class="active" onclick="goHome(this)"><span>⌂</span>Bosh sahifa</button>
-  <button onclick="showPanel('study',this)"><span>▤</span>Darslar</button>
-  <button onclick="showPanel('tests',this)"><span>☑</span>Testlar</button>
-  <button onclick="showPanel('stats',this)"><span>◉</span>Natijalar</button>
-</nav></div>
+
+<nav class="bottom">
+  <button class="active" onclick="goHome(this)">⌂ Bosh sahifa</button>
+  <button onclick="showPanel('Darslar','O‘rganish uchun fan tanlang.')">📚 Darslar</button>
+  <button onclick="showPanel('Testlar','Testlar bo‘limi.')">📝 Testlar</button>
+  <button onclick="showPanel('Profil','Shaxsiy profilingiz va o‘quv statistikangiz.')">👤 Profil</button>
+</nav>
+
 <script>
-function hideAll(){document.getElementById('home').style.display='none';['subjectPanel','study','tests','stats'].forEach(id=>document.getElementById(id).classList.remove('active'))}
-function goHome(btn){hideAll();document.getElementById('home').style.display='block';setActive(btn)}
-function showPanel(id,btn){hideAll();document.getElementById(id).classList.add('active');if(btn)setActive(btn)}
-function openSubject(name,score,emoji){hideAll();document.getElementById('subjectPanel').classList.add('active');document.getElementById('subjectTitle').textContent=emoji+' '+name;document.getElementById('subjectScore').textContent=score+' · Shaxsiy o‘quv yo‘nalishi'}
-function setActive(btn){document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active')}
+const tg = window.Telegram && window.Telegram.WebApp;
+if(tg){tg.ready();tg.expand();}
+
+function showPanel(title,text){
+  document.getElementById('panelTitle').textContent=title;
+  document.getElementById('panelText').textContent=text;
+  document.getElementById('panel').style.display='block';
+  document.getElementById('panel').scrollIntoView({behavior:'smooth',block:'center'});
+}
+function openSubject(title,text){
+  showPanel('📘 '+title,text+' Hozircha bu bo‘lim interfeys ko‘rinishida. AI dars funksiyasini keyingi bosqichda ulaymiz.');
+}
+function closePanel(){
+  document.getElementById('panel').style.display='none';
+}
+function goHome(button){
+  closePanel();
+  document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('active'));
+  button.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
 </script>
 </body>
 </html>
