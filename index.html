@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="uz">
 <head>
@@ -7,8 +6,9 @@
   <meta name="theme-color" content="#071126">
   <title>ZIP TEACHER AI</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
   <style>
-    :root{
+    :root {
       --bg:#050b19;
       --panel:#0d1930;
       --panel2:#102344;
@@ -19,9 +19,9 @@
       --white:#f7f9ff;
     }
 
-    *{box-sizing:border-box}
+    * { box-sizing:border-box; }
 
-    body{
+    body {
       margin:0;
       background:radial-gradient(ellipse at 50% -15%,#123a78 0%,#071126 42%,#030712 100%);
       color:var(--white);
@@ -29,21 +29,21 @@
       min-height:100vh;
     }
 
-    .app{
+    .app {
       max-width:520px;
       margin:auto;
       min-height:100vh;
-      padding:18px 16px 96px;
+      padding:18px 16px 100px;
     }
 
-    header{
+    header {
       display:flex;
       align-items:center;
       gap:12px;
       padding:12px 2px 20px;
     }
 
-    .logo{
+    .logo {
       width:46px;
       height:46px;
       border-radius:14px;
@@ -54,20 +54,20 @@
       box-shadow:0 0 25px #167cff66;
     }
 
-    h1{
+    h1 {
       font-size:20px;
       margin:0;
       letter-spacing:.5px;
     }
 
-    .sub{
+    .sub {
       font-size:13px;
       color:var(--muted);
       margin-top:5px;
       letter-spacing:1px;
     }
 
-    .hero{
+    .hero {
       border:1px solid #2462b5;
       border-radius:24px;
       padding:23px;
@@ -77,7 +77,7 @@
       overflow:hidden;
     }
 
-    .hero:after{
+    .hero:after {
       content:"✦";
       position:absolute;
       right:22px;
@@ -86,33 +86,33 @@
       color:#5ebcff33;
     }
 
-    .eyebrow{
+    .eyebrow {
       font-size:13px;
       color:#a8e5ff;
       letter-spacing:1.3px;
     }
 
-    .hero h2{
+    .hero h2 {
       font-size:27px;
       line-height:1.25;
       margin:12px 0;
     }
 
-    .hero p{
+    .hero p {
       color:#e0eaff;
       font-size:15px;
       line-height:1.65;
       margin:0 0 19px;
     }
 
-    .progressline{
+    .progressline {
       height:8px;
       background:#ffffff25;
       border-radius:20px;
       overflow:hidden;
     }
 
-    .progressline span{
+    .progressline span {
       display:block;
       width:18%;
       height:100%;
@@ -120,7 +120,7 @@
       border-radius:20px;
     }
 
-    .progressmeta{
+    .progressmeta {
       display:flex;
       justify-content:space-between;
       color:#e0eaff;
@@ -128,30 +128,30 @@
       margin-top:10px;
     }
 
-    .sectionhead{
+    .sectionhead {
       display:flex;
       align-items:center;
       justify-content:space-between;
       margin:26px 2px 14px;
     }
 
-    .sectionhead h3{
+    .sectionhead h3 {
       font-size:19px;
       margin:0;
     }
 
-    .sectionhead small{
+    .sectionhead small {
       color:var(--muted);
       font-size:13px;
     }
 
-    .subjects{
+    .subjects {
       display:grid;
       grid-template-columns:repeat(2,minmax(0,1fr));
       gap:12px;
     }
 
-    .subject{
+    .subject {
       border:1px solid var(--line);
       border-radius:18px;
       padding:16px;
@@ -163,45 +163,43 @@
       transition:.18s;
     }
 
-    .subject:hover{
+    .subject:hover {
       background:linear-gradient(145deg,#16315a,#0c1b36);
       box-shadow:0 5px 18px #167cff22;
     }
 
-    .subject:active{transform:scale(.98)}
+    .subject:active { transform:scale(.98); }
+    .subject .emoji { font-size:27px; }
 
-    .subject .emoji{font-size:27px}
-
-    .subject b{
+    .subject b {
       display:block;
       margin-top:10px;
       font-size:15px;
       line-height:1.35;
     }
 
-    .subject small{
+    .subject small {
       display:block;
       color:#c0cfe6;
       margin-top:6px;
       font-size:13px;
     }
 
-    .math{border-color:#167dff}
-    .english{border-color:#149d91}
-    .comp{border-color:#7956d9}
-    .history{border-color:#c47a27}
-    .native{border-color:#0d9fb5}
+    .math { border-color:#167dff; }
+    .english { border-color:#149d91; }
+    .comp { border-color:#7956d9; }
+    .history { border-color:#c47a27; }
+    .native { border-color:#0d9fb5; }
+    .wide { grid-column:span 2; }
 
-    .wide{grid-column:span 2}
-
-    .actions{
+    .actions {
       display:grid;
       grid-template-columns:1fr 1fr;
       gap:11px;
       margin-top:19px;
     }
 
-    .action{
+    .action {
       border:1px solid #2357a0;
       background:#0d2142;
       color:white;
@@ -213,9 +211,9 @@
       transition:.18s;
     }
 
-    .action:active{transform:scale(.98)}
+    .action:active { transform:scale(.98); }
 
-    .action.primary{
+    .action.primary {
       grid-column:span 2;
       background:linear-gradient(100deg,#087cff,#214bd7);
       border:0;
@@ -223,7 +221,7 @@
       font-size:16px;
     }
 
-    .panel{
+    .panel {
       display:none;
       border:1px solid var(--line);
       background:#0b1730;
@@ -232,20 +230,20 @@
       margin-top:17px;
     }
 
-    .panel.active{display:block}
+    .panel.active { display:block; }
 
-    .panel h3{
+    .panel h3 {
       margin:0 0 10px;
       font-size:21px;
     }
 
-    .panel p{
+    .panel p {
       color:#d0dcef;
       font-size:15px;
       line-height:1.7;
     }
 
-    .lesson{
+    .lesson {
       display:flex;
       justify-content:space-between;
       align-items:center;
@@ -258,7 +256,7 @@
       font-size:14px;
     }
 
-    .pill{
+    .pill {
       white-space:nowrap;
       font-size:12px;
       color:#6de7bd;
@@ -267,7 +265,179 @@
       border-radius:20px;
     }
 
-    .bottom{
+    /* AI YORDAMCHI */
+
+    .assistant-panel {
+      padding:0;
+      overflow:hidden;
+      background:linear-gradient(160deg,#0c1b36,#081326);
+    }
+
+    .assistant-head {
+      display:flex;
+      align-items:center;
+      gap:12px;
+      padding:17px;
+      border-bottom:1px solid #1b3b70;
+      background:#102344;
+    }
+
+    .assistant-avatar {
+      width:44px;
+      height:44px;
+      display:grid;
+      place-items:center;
+      border-radius:15px;
+      background:linear-gradient(145deg,#1685ff,#692ee6);
+      font-size:23px;
+      box-shadow:0 0 22px #1685ff55;
+    }
+
+    .assistant-head b {
+      display:block;
+      font-size:16px;
+    }
+
+    .assistant-head small {
+      display:block;
+      color:#c0cfe6;
+      font-size:12px;
+      margin-top:4px;
+    }
+
+    .online-dot {
+      width:8px;
+      height:8px;
+      border-radius:50%;
+      background:#ffc45c;
+      display:inline-block;
+      margin-right:5px;
+    }
+
+    .assistant-body { padding:16px; }
+
+    .assistant-intro {
+      border:1px solid #24518d;
+      border-radius:17px;
+      padding:15px;
+      background:linear-gradient(135deg,#102e5b,#171d48);
+      margin-bottom:15px;
+    }
+
+    .assistant-intro b { font-size:16px; }
+
+    .assistant-intro p {
+      font-size:13px;
+      line-height:1.55;
+      margin:7px 0 0;
+      color:#d4e2f8;
+    }
+
+    .assistant-tools {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:9px;
+      margin:13px 0 16px;
+    }
+
+    .assistant-chip {
+      border:1px solid #28518a;
+      background:#102344;
+      color:#eaf3ff;
+      border-radius:12px;
+      padding:11px 9px;
+      text-align:left;
+      font-size:12px;
+      line-height:1.4;
+      cursor:pointer;
+    }
+
+    .assistant-chip:active { transform:scale(.98); }
+
+    .chat-log {
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      min-height:125px;
+      max-height:360px;
+      overflow-y:auto;
+      padding:4px 1px 12px;
+    }
+
+    .chat-msg {
+      max-width:88%;
+      padding:11px 13px;
+      border-radius:15px;
+      font-size:13px;
+      line-height:1.55;
+      white-space:pre-wrap;
+      overflow-wrap:anywhere;
+    }
+
+    .chat-msg.ai {
+      align-self:flex-start;
+      background:#142b4d;
+      border:1px solid #244b7d;
+      color:#edf5ff;
+      border-bottom-left-radius:5px;
+    }
+
+    .chat-msg.user {
+      align-self:flex-end;
+      background:linear-gradient(120deg,#087cff,#354fd6);
+      color:white;
+      border-bottom-right-radius:5px;
+    }
+
+    .chat-compose {
+      display:flex;
+      gap:8px;
+      align-items:flex-end;
+      border:1px solid #31598c;
+      background:#08152a;
+      border-radius:16px;
+      padding:8px;
+    }
+
+    .chat-compose textarea {
+      flex:1;
+      min-width:0;
+      resize:none;
+      max-height:110px;
+      min-height:42px;
+      border:0;
+      outline:0;
+      background:transparent;
+      color:#fff;
+      font:14px Inter,Arial,sans-serif;
+      padding:11px 7px;
+    }
+
+    .chat-compose textarea::placeholder { color:#a9bddb; }
+
+    .chat-send {
+      width:43px;
+      height:43px;
+      flex:0 0 43px;
+      border:0;
+      border-radius:12px;
+      background:linear-gradient(135deg,#1685ff,#5b43df);
+      color:white;
+      font-size:19px;
+      cursor:pointer;
+    }
+
+    .assistant-disclaimer {
+      font-size:11px;
+      color:#a9bddb;
+      line-height:1.5;
+      text-align:center;
+      margin:10px 4px 2px;
+    }
+
+    /* PASTKI MENYU */
+
+    .bottom {
       position:fixed;
       bottom:0;
       left:0;
@@ -281,52 +451,57 @@
       padding-bottom:env(safe-area-inset-bottom);
     }
 
-    .nav{
+    .nav {
       width:min(520px,100%);
       display:flex;
       justify-content:space-around;
-      padding:11px 6px 13px;
+      padding:11px 4px 13px;
     }
 
-    .nav button{
+    .nav button {
       background:none;
       border:0;
       color:#b4c5e0;
-      font-size:13px;
+      font-size:11px;
       cursor:pointer;
-      padding:3px 8px;
+      padding:3px 4px;
+      min-width:60px;
     }
 
-    .nav button span{
+    .nav button span {
       display:block;
       font-size:21px;
       margin-bottom:5px;
     }
 
-    .nav button.active{color:#39bfff;font-weight:bold}
+    .nav button.active {
+      color:#39bfff;
+      font-weight:bold;
+    }
 
-    .note{
+    .note {
       font-size:12px;
       color:#a7bad8;
       text-align:center;
       margin:22px 0;
     }
 
-    @media(min-width:600px){
-      .app{padding-top:28px}
-      .hero h2{font-size:29px}
+    @media(min-width:600px) {
+      .app { padding-top:28px; }
+      .hero h2 { font-size:29px; }
     }
 
-    @media(max-width:360px){
-      .app{padding-left:12px;padding-right:12px}
-      .subject{padding:13px}
-      .subject b{font-size:14px}
-      .nav button{font-size:12px;padding:3px 5px}
+    @media(max-width:360px) {
+      .app { padding-left:12px; padding-right:12px; }
+      .subject { padding:13px; }
+      .subject b { font-size:14px; }
+      .nav button { font-size:10px; min-width:55px; }
     }
   </style>
 </head>
 
 <body>
+
 <div class="app">
 
   <header>
@@ -338,11 +513,14 @@
   </header>
 
   <main id="home">
+
     <section class="hero">
       <div class="eyebrow">SENING MAQSADING — 189 BALL</div>
       <h2>Bilim — kelajak kalitidir!</h2>
       <p>Maktab mavzulari, DTM tayyorgarligi va AI ustoz — barchasi bitta joyda.</p>
+
       <div class="progressline"><span></span></div>
+
       <div class="progressmeta">
         <span>O‘quv rejang</span>
         <b>18% boshlang‘ich</b>
@@ -355,6 +533,7 @@
     </div>
 
     <section class="subjects">
+
       <button class="subject math" onclick="openSubject('Asosiy matematika','93 ball','📐')">
         <span class="emoji">📐</span>
         <b>Matematika</b>
@@ -384,6 +563,7 @@
         <b>Ona tili</b>
         <small>Majburiy fan · 11 ball</small>
       </button>
+
     </section>
 
     <section class="actions">
@@ -391,6 +571,7 @@
       <button class="action" onclick="showPanel('tests')">📝 Testlar</button>
       <button class="action" onclick="showPanel('stats')">📊 Natijalarim</button>
     </section>
+
   </main>
 
   <section id="subjectPanel" class="panel">
@@ -403,8 +584,8 @@
     <div class="lesson">🌱 Noldan o‘rganish <span class="pill">Boshlash</span></div>
     <div class="lesson">🧠 AI ustoz bilan suhbat <span class="pill">AI</span></div>
 
-    <button class="action primary" style="width:100%;margin-top:15px" onclick="alert('Keyingi bosqichda bu bo‘lim AI ustoz bilan ulanadi.')">
-      Darsni boshlash →
+    <button class="action primary" style="width:100%;margin-top:15px" onclick="openAssistant()">
+      AI ustoz bilan boshlash →
     </button>
   </section>
 
@@ -423,68 +604,277 @@
     <p>O‘zlashtirilgan mavzular, test natijalari va rivojlanish statistikasi shu yerda ko‘rsatiladi.</p>
   </section>
 
-  <p class="note">ZIP TEACHER AI · Dastlabki Mini App maketi</p>
+  <!-- AI YORDAMCHI OYNASI -->
+
+  <section id="assistant" class="panel assistant-panel">
+
+    <div class="assistant-head">
+      <div class="assistant-avatar">🤖</div>
+      <div>
+        <b>ZIP AI YORDAMCHI</b>
+        <small><span class="online-dot"></span>Shaxsiy ta’lim yordamchisi</small>
+      </div>
+    </div>
+
+    <div class="assistant-body">
+
+      <div class="assistant-intro">
+        <b>Salom! Men ZIP AI yordamchiman 👋</b>
+        <p>Fanlarni o‘rganish, murakkab mavzularni tushunish va masalalar ustida ishlashda yordam beraman.</p>
+      </div>
+
+      <div class="sectionhead" style="margin:8px 2px 10px">
+        <h3 style="font-size:15px">Tezkor yordam</h3>
+        <small>Birini tanlang</small>
+      </div>
+
+      <div class="assistant-tools">
+
+        <button class="assistant-chip" onclick="assistantPrompt('Matematikani noldan o‘rgatishni boshlaymiz.')">
+          📐 Matematikani o‘rganish
+        </button>
+
+        <button class="assistant-chip" onclick="assistantPrompt('Ingliz tilini noldan o‘rgatishni boshlaymiz.')">
+          🇬🇧 Ingliz tilini o‘rganish
+        </button>
+
+        <button class="assistant-chip" onclick="assistantPrompt('Menga mavzuni sodda qilib tushuntir.')">
+          🧠 Mavzuni tushuntirish
+        </button>
+
+        <button class="assistant-chip" onclick="assistantPrompt('Menga imtihon uslubida mashq savollari tuzib ber.')">
+          📝 Imtihonga tayyorgarlik
+        </button>
+
+      </div>
+
+      <div class="sectionhead" style="margin:8px 2px 10px">
+        <h3 style="font-size:15px">Suhbat</h3>
+        <small>AI chat</small>
+      </div>
+
+      <div id="chatLog" class="chat-log" aria-live="polite">
+        <div class="chat-msg ai">
+          Qaysi fandan boshlaymiz? Savolingni pastga yozishing mumkin.
+        </div>
+      </div>
+
+      <div class="chat-compose">
+        <textarea
+          id="assistantInput"
+          rows="1"
+          maxlength="2000"
+          placeholder="Savolingni shu yerga yoz..."
+          onkeydown="assistantEnter(event)"
+        ></textarea>
+
+        <button class="chat-send" onclick="sendAssistantMessage()" aria-label="Yuborish">
+          ➤
+        </button>
+      </div>
+
+      <div class="assistant-disclaimer">
+        Hozircha chat interfeysi tayyor. Haqiqiy AI javoblari uchun server ulanishi kerak.
+      </div>
+
+    </div>
+  </section>
+
+  <p class="note">ZIP TEACHER AI · Shaxsiy ta’lim platformasi</p>
+
 </div>
+
+<!-- PASTKI MENYU -->
 
 <div class="bottom">
   <nav class="nav">
+
     <button class="active" onclick="goHome(this)">
       <span>⌂</span>Bosh sahifa
     </button>
+
     <button onclick="showPanel('study',this)">
       <span>▤</span>Darslar
     </button>
+
     <button onclick="showPanel('tests',this)">
       <span>☑️</span>Testlar
     </button>
+
     <button onclick="showPanel('stats',this)">
       <span>◉</span>Natijalar
     </button>
+
+    <button onclick="openAssistant(this)">
+      <span>🤖</span>Yordamchi
+    </button>
+
   </nav>
 </div>
 
 <script>
+
 const tg = window.Telegram && window.Telegram.WebApp;
-if(tg){
+
+if(tg) {
   tg.ready();
   tg.expand();
 }
 
-function hideAll(){
-  document.getElementById('home').style.display='none';
-  ['subjectPanel','study','tests','stats'].forEach(id=>{
+function hideAll() {
+
+  document.getElementById('home').style.display = 'none';
+
+  [
+    'subjectPanel',
+    'study',
+    'tests',
+    'stats',
+    'assistant'
+  ].forEach(id => {
     document.getElementById(id).classList.remove('active');
   });
+
 }
 
-function goHome(btn){
+function goHome(btn) {
+
   hideAll();
-  document.getElementById('home').style.display='block';
+
+  document.getElementById('home').style.display = 'block';
+
   setActive(btn);
-  window.scrollTo({top:0,behavior:'smooth'});
+
+  window.scrollTo({
+    top:0,
+    behavior:'smooth'
+  });
+
 }
 
-function showPanel(id,btn){
+function showPanel(id,btn) {
+
   hideAll();
+
   document.getElementById(id).classList.add('active');
-  if(btn)setActive(btn);
-  window.scrollTo({top:0,behavior:'smooth'});
+
+  if(btn) setActive(btn);
+
+  window.scrollTo({
+    top:0,
+    behavior:'smooth'
+  });
+
 }
 
-function openSubject(name,score,emoji){
+function openSubject(name,score,emoji) {
+
   hideAll();
+
   document.getElementById('subjectPanel').classList.add('active');
-  document.getElementById('subjectTitle').textContent=emoji+' '+name;
-  document.getElementById('subjectScore').textContent=score+' · Shaxsiy o‘quv yo‘nalishi';
-  window.scrollTo({top:0,behavior:'smooth'});
+
+  document.getElementById('subjectTitle').textContent =
+    emoji + ' ' + name;
+
+  document.getElementById('subjectScore').textContent =
+    score + ' · Shaxsiy o‘quv yo‘nalishi';
+
+  window.scrollTo({
+    top:0,
+    behavior:'smooth'
+  });
+
 }
 
-function setActive(btn){
-  document.querySelectorAll('.nav button').forEach(b=>{
+function setActive(btn) {
+
+  document.querySelectorAll('.nav button').forEach(b => {
     b.classList.remove('active');
   });
-  if(btn)btn.classList.add('active');
+
+  if(btn) btn.classList.add('active');
+
 }
+
+function openAssistant(btn) {
+
+  hideAll();
+
+  document.getElementById('assistant').classList.add('active');
+
+  if(btn) setActive(btn);
+
+  window.scrollTo({
+    top:0,
+    behavior:'smooth'
+  });
+
+  setTimeout(() => {
+    document.getElementById('assistantInput')?.focus();
+  },150);
+
+}
+
+function addChatMessage(text,type) {
+
+  const log = document.getElementById('chatLog');
+
+  const msg = document.createElement('div');
+
+  msg.className = 'chat-msg ' + type;
+
+  msg.textContent = text;
+
+  log.appendChild(msg);
+
+  log.scrollTop = log.scrollHeight;
+
+}
+
+function assistantPrompt(text) {
+
+  openAssistant(
+    document.querySelector('.nav button:last-child')
+  );
+
+  document.getElementById('assistantInput').value = text;
+
+  document.getElementById('assistantInput').focus();
+
+}
+
+function assistantEnter(event) {
+
+  if(event.key === 'Enter' && !event.shiftKey) {
+
+    event.preventDefault();
+
+    sendAssistantMessage();
+
+  }
+
+}
+
+function sendAssistantMessage() {
+
+  const input = document.getElementById('assistantInput');
+
+  const message = input.value.trim();
+
+  if(!message) return;
+
+  addChatMessage(message,'user');
+
+  input.value = '';
+
+  addChatMessage(
+    'Xabaring qabul qilindi. Haqiqiy Groq AI javoblarini yoqish uchun backend serverni ulashimiz kerak.',
+    'ai'
+  );
+
+}
+
 </script>
+
 </body>
 </html>
