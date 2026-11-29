@@ -1,692 +1,262 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#071126">
-  <title>ZIP TEACHER AI</title>
-
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
-
-  <style>
-    :root {
-      --bg: #071126;
-      --panel: #101d38;
-      --panel2: #142443;
-      --blue: #3988ff;
-      --purple: #8b5cf6;
-      --text: #f4f7ff;
-      --muted: #9aabc9;
-      --border: rgba(255,255,255,.08);
-      --green: #36d6a0;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: Arial, sans-serif;
-      min-height: 100vh;
-      padding-bottom: 85px;
-    }
-
-    button, input {
-      font: inherit;
-    }
-
-    button {
-      cursor: pointer;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 650px;
-      margin: auto;
-      padding: 20px 16px;
-    }
-
-    .header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 25px;
-    }
-
-    .logo {
-      font-size: 23px;
-      font-weight: 800;
-      letter-spacing: .5px;
-    }
-
-    .logo span {
-      color: var(--blue);
-    }
-
-    .profile {
-      width: 42px;
-      height: 42px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, var(--blue), var(--purple));
-      display: grid;
-      place-items: center;
-      font-weight: bold;
-    }
-
-    .welcome {
-      background: linear-gradient(135deg, #173c78, #30205e);
-      border-radius: 22px;
-      padding: 23px;
-      margin-bottom: 23px;
-      border: 1px solid rgba(255,255,255,.08);
-    }
-
-    .welcome small {
-      color: #c3d7ff;
-    }
-
-    .welcome h1 {
-      font-size: 25px;
-      margin: 12px 0;
-      line-height: 1.3;
-    }
-
-    .welcome p {
-      color: #d2ddf4;
-      font-size: 14px;
-      line-height: 1.6;
-    }
-
-    .score {
-      display: flex;
-      gap: 12px;
-      margin-top: 18px;
-    }
-
-    .score-item {
-      background: rgba(255,255,255,.1);
-      border-radius: 12px;
-      padding: 12px;
-      flex: 1;
-    }
-
-    .score-item strong {
-      display: block;
-      font-size: 20px;
-      margin-bottom: 5px;
-    }
-
-    .score-item span {
-      color: #d0dcf5;
-      font-size: 11px;
-    }
-
-    .section-title {
-      font-size: 19px;
-      margin: 25px 0 14px;
-    }
-
-    .subjects {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-
-    .subject {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 17px;
-      padding: 17px 14px;
-      text-align: left;
-      color: var(--text);
-      transition: .2s;
-    }
-
-    .subject:active {
-      transform: scale(.97);
-    }
-
-    .subject .emoji {
-      font-size: 27px;
-      margin-bottom: 13px;
-    }
-
-    .subject h3 {
-      font-size: 15px;
-      margin-bottom: 7px;
-    }
-
-    .subject p {
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .subject .points {
-      display: inline-block;
-      margin-top: 12px;
-      background: rgba(57,136,255,.15);
-      color: #72aaff;
-      padding: 5px 9px;
-      border-radius: 8px;
-      font-size: 11px;
-    }
-
-    .wide-card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 17px;
-      padding: 18px;
-      margin-top: 13px;
-    }
-
-    .wide-card h3 {
-      margin-bottom: 8px;
-    }
-
-    .wide-card p {
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.6;
-    }
-
-    .primary-btn {
-      border: none;
-      border-radius: 12px;
-      padding: 13px 18px;
-      color: white;
-      background: linear-gradient(110deg, var(--blue), var(--purple));
-      font-weight: bold;
-      margin-top: 14px;
-      width: 100%;
-    }
-
-    .page {
-      display: none;
-    }
-
-    .page.active {
-      display: block;
-    }
-
-    .back-btn {
-      background: var(--panel2);
-      color: white;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 14px;
-      margin-bottom: 18px;
-    }
-
-    .chat-box {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      min-height: 350px;
-      padding: 15px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-top: 15px;
-    }
-
-    .message {
-      max-width: 90%;
-      padding: 12px 14px;
-      border-radius: 13px;
-      font-size: 14px;
-      line-height: 1.6;
-      white-space: pre-wrap;
-      overflow-wrap: anywhere;
-    }
-
-    .message.ai {
-      background: var(--panel2);
-      align-self: flex-start;
-    }
-
-    .message.user {
-      background: #245bb0;
-      align-self: flex-end;
-    }
-
-    .chat-input {
-      display: flex;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .chat-input input {
-      min-width: 0;
-      flex: 1;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      color: white;
-      outline: none;
-    }
-
-    .chat-input button {
-      border: none;
-      background: var(--blue);
-      color: white;
-      border-radius: 12px;
-      padding: 0 17px;
-      font-size: 18px;
-    }
-
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      max-width: 650px;
-      margin: auto;
-      background: #0c1931;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-around;
-      padding: 12px 5px calc(12px + env(safe-area-inset-bottom));
-      z-index: 10;
-    }
-
-    .nav-item {
-      color: var(--muted);
-      background: none;
-      border: none;
-      font-size: 11px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .nav-item span {
-      font-size: 20px;
-    }
-
-    .nav-item.active {
-      color: #70aaff;
-    }
-
-    .muted {
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .loading {
-      opacity: .65;
-      pointer-events: none;
-    }
-
-    @media (max-width: 360px) {
-      .welcome h1 {
-        font-size: 21px;
-      }
-
-      .subject {
-        padding: 13px 11px;
-      }
-    }
-  </style>
-</head>
-
-<body>
-
-<div class="container">
-
-  <header class="header">
-    <div class="logo">ZIP <span>TEACHER AI</span></div>
-    <div class="profile">Z</div>
-  </header>
-
-  <!-- HOME -->
-  <section id="homePage" class="page active">
-
-    <div class="welcome">
-      <small>AI TA'LIM PLATFORMASI</small>
-      <h1>Bilimingni oshir.<br>Kelajagingni yarat!</h1>
-      <p>ZIP TEACHER AI bilan maktab darslari va imtihonlarga tayyorlan.</p>
-
-      <div class="score">
-        <div class="score-item">
-          <strong>189</strong>
-          <span>Maksimal ball</span>
-        </div>
-        <div class="score-item">
-          <strong>5</strong>
-          <span>Asosiy fanlar</span>
-        </div>
-      </div>
-    </div>
-
-    <h2 class="section-title">📚 Fanlarni tanlang</h2>
-
-    <div class="subjects">
-
-      <button class="subject" onclick="openSubject('Matematika')">
-        <div class="emoji">📐</div>
-        <h3>Matematika</h3>
-        <p>Asosiy fan</p>
-        <span class="points">93 ball</span>
-      </button>
-
-      <button class="subject" onclick="openSubject('Ingliz tili')">
-        <div class="emoji">🇬🇧</div>
-        <h3>Ingliz tili</h3>
-        <p>Asosiy fan</p>
-        <span class="points">63 ball</span>
-      </button>
-
-      <button class="subject" onclick="openSubject('Majburiy matematika')">
-        <div class="emoji">🧮</div>
-        <h3>Majburiy matematika</h3>
-        <p>Majburiy fan</p>
-        <span class="points">11 ball</span>
-      </button>
-
-      <button class="subject" onclick="openSubject('Tarix')">
-        <div class="emoji">🏛️</div>
-        <h3>Tarix</h3>
-        <p>Majburiy fan</p>
-        <span class="points">11 ball</span>
-      </button>
-
-      <button class="subject" onclick="openSubject('Ona tili')">
-        <div class="emoji">📖</div>
-        <h3>Ona tili</h3>
-        <p>Majburiy fan</p>
-        <span class="points">11 ball</span>
-      </button>
-
-    </div>
-
-    <h2 class="section-title">🤖 AI yordamchi</h2>
-
-    <div class="wide-card">
-      <h3>ZIP AI bilan suhbat</h3>
-      <p>Savollaringni ber, mavzularni tushun va bilimlaringni mustahkamla.</p>
-      <button class="primary-btn" onclick="openAssistant('Umumiy ta’lim')">
-        AI yordamchini ochish
-      </button>
-    </div>
-
-  </section>
-
-  <!-- SUBJECT -->
-  <section id="subjectPage" class="page">
-    <button class="back-btn" onclick="showPage('homePage')">← Orqaga</button>
-
-    <h2 id="subjectTitle" class="section-title">Fan</h2>
-
-    <div class="wide-card">
-      <h3>📘 Mavzuni o‘rganish</h3>
-      <p>O‘zingga kerakli mavzuni yoz. AI uni tushuntirishga yordam beradi.</p>
-      <button class="primary-btn" onclick="openAssistant(selectedSubject)">
-        Darsni boshlash
-      </button>
-    </div>
-
-    <div class="wide-card">
-      <h3>📝 Test ishlash</h3>
-      <p>Bilimingni sinab ko‘rish uchun testlar va mashqlar.</p>
-      <button class="primary-btn" onclick="openAssistant(selectedSubject + ' — test')">
-        Test boshlash
-      </button>
-    </div>
-
-    <div class="wide-card">
-      <h3>🎯 DTM tayyorgarligi</h3>
-      <p>Imtihonga tayyorlanish va murakkab savollarni o‘rganish.</p>
-      <button class="primary-btn" onclick="openAssistant(selectedSubject + ' — DTM tayyorgarligi')">
-        Tayyorlanish
-      </button>
-    </div>
-  </section>
-
-  <!-- ASSISTANT -->
-  <section id="assistantPage" class="page">
-    <button class="back-btn" onclick="showPage('homePage')">← Bosh sahifa</button>
-
-    <h2 class="section-title">🤖 ZIP AI yordamchi</h2>
-    <p class="muted" id="chatSubject">Umumiy ta'lim</p>
-
-    <div class="chat-box" id="chatBox">
-      <div class="message ai">
-        Salom! Men ZIP AI yordamchiman. Qaysi mavzuni o‘rganamiz?
-      </div>
-    </div>
-
-    <div class="chat-input">
-      <input
-        id="messageInput"
-        type="text"
-        placeholder="Savolingizni yozing..."
-        maxlength="2000"
-        onkeydown="if(event.key === 'Enter') sendAssistantMessage()"
-      >
-      <button id="sendBtn" onclick="sendAssistantMessage()">➤</button>
-    </div>
-  </section>
-
-  <!-- TEST -->
-  <section id="testPage" class="page">
-    <button class="back-btn" onclick="showPage('homePage')">← Orqaga</button>
-    <h2 class="section-title">📝 Testlar</h2>
-    <div class="wide-card">
-      <h3>Bilimingni sinab ko‘r</h3>
-      <p>AI yordamchi orqali fan bo‘yicha test savollarini tuzdirishing mumkin.</p>
-      <button class="primary-btn" onclick="openAssistant('Test tuzish')">
-        Test yaratish
-      </button>
-    </div>
-  </section>
-
-  <!-- STATS -->
-  <section id="statsPage" class="page">
-    <button class="back-btn" onclick="showPage('homePage')">← Orqaga</button>
-    <h2 class="section-title">📊 Mening natijalarim</h2>
-    <div class="wide-card">
-      <h3>O‘qish statistikasi</h3>
-      <p>O‘rganish jarayonidagi natijalaring keyingi versiyalarda saqlanadi.</p>
-    </div>
-  </section>
-
-</div>
-
-<!-- BOTTOM NAV -->
-<nav class="bottom-nav">
-  <button class="nav-item active" onclick="navigate('homePage', this)">
-    <span>🏠</span>
-    Bosh sahifa
-  </button>
-
-  <button class="nav-item" onclick="navigate('testPage', this)">
-    <span>📝</span>
-    Testlar
-  </button>
-
-  <button class="nav-item" onclick="openAssistant('Umumiy ta’lim', this)">
-    <span>🤖</span>
-    AI yordamchi
-  </button>
-
-  <button class="nav-item" onclick="navigate('statsPage', this)">
-    <span>📊</span>
-    Natijalar
-  </button>
-</nav>
-
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071126">
+<title>ZIP TEACHER AI</title><script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#050b19;--panel:#0d1930;--line:#1b3b70;--blue:#1685ff;--muted:#c0cfe6;--white:#f7f9ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#123a78 0%,#071126 42%,#030712 100%);color:var(--white);font-family:Inter,Arial,sans-serif;min-height:100vh}
+.app{max-width:520px;margin:auto;min-height:100vh;padding:18px 16px 100px}header{display:flex;align-items:center;gap:12px;padding:12px 2px 20px}
+.logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(145deg,#167cff,#5529d9);display:grid;place-items:center;font-size:23px;box-shadow:0 0 25px #167cff66}
+h1{font-size:20px;margin:0;letter-spacing:.5px}.sub{font-size:13px;color:var(--muted);margin-top:5px;letter-spacing:1px}
+.hero{border:1px solid #2462b5;border-radius:24px;padding:23px;background:linear-gradient(135deg,#0b2d63,#101c46 60%,#25165a);box-shadow:0 12px 38px #001c4d88}
+.eyebrow{font-size:13px;color:#a8e5ff;letter-spacing:1.3px}.hero h2{font-size:27px;line-height:1.25;margin:12px 0}.hero p,.panel p{color:#d0dcef;font-size:15px;line-height:1.7}
+.progressline{height:8px;background:#ffffff25;border-radius:20px;overflow:hidden}.progressline span{display:block;width:0;height:100%;background:linear-gradient(90deg,#28c8ff,#6d7bff);transition:width .3s}
+.progressmeta{display:flex;justify-content:space-between;color:#e0eaff;font-size:13px;margin-top:10px}.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:26px 2px 14px}.sectionhead h3{font-size:19px;margin:0}.sectionhead small{color:var(--muted);font-size:13px}
+.subjects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.subject{border:1px solid var(--line);border-radius:18px;padding:16px;background:linear-gradient(145deg,#102344,#09152b);min-height:120px;text-align:left;color:white;cursor:pointer}
+.subject:active,.action:active,.assistant-chip:active{transform:scale(.98)}.subject .emoji{font-size:27px}.subject b{display:block;margin-top:10px;font-size:15px}.subject small{display:block;color:#c0cfe6;margin-top:6px;font-size:13px}
+.math{border-color:#167dff}.english{border-color:#149d91}.comp{border-color:#7956d9}.history{border-color:#c47a27}.native{border-color:#0d9fb5}.wide{grid-column:span 2}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:19px}.action{border:1px solid #2357a0;background:#0d2142;color:white;border-radius:15px;padding:15px 10px;font-size:14px;font-weight:700;cursor:pointer}
+.action.primary{grid-column:span 2;background:linear-gradient(100deg,#087cff,#214bd7);border:0;font-size:16px}.panel{display:none;border:1px solid var(--line);background:#0b1730;border-radius:20px;padding:19px;margin-top:17px}.panel.active{display:block}.panel h3{margin:0 0 10px;font-size:21px}
+.lesson,.choice{border:1px solid #1c3c70;background:#0e2040;padding:14px;border-radius:14px;margin-top:10px;font-size:14px;cursor:pointer;color:white;width:100%;text-align:left}.lesson:active,.choice:active{background:#17345c}
+.pill,.tag{display:inline-block;font-size:12px;color:#9edbff;background:#123d68;padding:6px 9px;border-radius:20px;margin:4px 4px 4px 0}
+.assistant-panel{padding:0;overflow:hidden;background:linear-gradient(160deg,#0c1b36,#081326)}.assistant-head{display:flex;align-items:center;gap:12px;padding:17px;border-bottom:1px solid #1b3b70;background:#102344}
+.assistant-avatar{width:44px;height:44px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(145deg,#1685ff,#692ee6);font-size:23px}.assistant-head b,.assistant-head small{display:block}.assistant-head small{color:#c0cfe6;font-size:12px;margin-top:4px}
+.online-dot{width:8px;height:8px;border-radius:50%;background:#6de7bd;display:inline-block;margin-right:5px}.assistant-body{padding:16px}.assistant-intro{border:1px solid #24518d;border-radius:17px;padding:15px;background:linear-gradient(135deg,#102e5b,#171d48);margin-bottom:15px}
+.assistant-intro p{font-size:13px;line-height:1.55;margin:7px 0 0;color:#d4e2f8}.assistant-tools{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:13px 0 16px}
+.assistant-chip{border:1px solid #28518a;background:#102344;color:#eaf3ff;border-radius:12px;padding:11px 9px;text-align:left;font-size:12px;cursor:pointer}
+.chat-log{display:flex;flex-direction:column;gap:10px;min-height:125px;max-height:360px;overflow-y:auto;padding:4px 1px 12px}.chat-msg{max-width:92%;padding:11px 13px;border-radius:15px;font-size:13px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.chat-msg.ai{align-self:flex-start;background:#142b4d;border:1px solid #244b7d;color:#edf5ff}.chat-msg.user{align-self:flex-end;background:linear-gradient(120deg,#087cff,#354fd6);color:white}
+.chat-compose{display:flex;gap:8px;align-items:flex-end;border:1px solid #31598c;background:#08152a;border-radius:16px;padding:8px}.chat-compose textarea{flex:1;min-width:0;resize:none;max-height:110px;min-height:42px;border:0;outline:0;background:transparent;color:#fff;font:14px Arial;padding:11px 7px}
+.chat-compose textarea::placeholder{color:#a9bddb}.chat-send{width:43px;height:43px;border:0;border-radius:12px;background:linear-gradient(135deg,#1685ff,#5b43df);color:white;font-size:19px;cursor:pointer}
+.assistant-disclaimer,.note{font-size:11px;color:#a9bddb;line-height:1.5;text-align:center;margin:10px 4px}.bottom{position:fixed;bottom:0;left:0;right:0;background:#071126ed;backdrop-filter:blur(14px);border-top:1px solid #18345f;display:flex;justify-content:center;z-index:5;padding-bottom:env(safe-area-inset-bottom)}
+.nav{width:min(520px,100%);display:flex;justify-content:space-around;padding:11px 4px 13px}.nav button{background:none;border:0;color:#b4c5e0;font-size:11px;cursor:pointer;padding:3px 4px;min-width:60px}.nav button span{display:block;font-size:21px;margin-bottom:5px}.nav button.active{color:#39bfff;font-weight:bold}
+.muted{color:#b9cbe5;font-size:13px;line-height:1.6}.topic-card{border:1px solid #1c3c70;background:#0e2040;border-radius:15px;padding:14px;margin-top:10px}.topic-card b{display:block;margin-bottom:6px}
+.content{white-space:pre-wrap;line-height:1.75;font-size:14px;color:#e7efff}.choice{display:block;margin:8px 0;padding:13px}.choice:disabled{opacity:1;cursor:default}.choice.correct{border-color:#27c88a;background:#104333}.choice.wrong{border-color:#ff6978;background:#4a1c2a}
+.small-btn{border:1px solid #31598c;background:#102344;color:#eaf3ff;padding:10px 13px;border-radius:11px;margin:7px 6px 0 0;cursor:pointer}.loading{color:#a8dfff}hr{border:0;border-top:1px solid #23416b;margin:16px 0}
+@media(max-width:360px){.app{padding-left:12px;padding-right:12px}.hero{padding:18px}.hero h2{font-size:24px}.nav button{min-width:52px;font-size:10px}}
+</style></head>
+<body><div class="app">
+<header><div class="logo">🎓</div><div><h1>ZIP TEACHER AI</h1><div class="sub">SHAXSIY TA'LIM PLATFORMASI</div></div></header>
+<main id="home"><section class="hero"><div class="eyebrow">SENING MAQSADING — 189 BALL</div><h2>Bilim — kelajak kalitidir!</h2><p>BMBA imtihon dasturlari yo‘nalishlari asosida darslar, mavzuli mashqlar va sinov testlari.</p><div class="progressline"><span id="overallProgress"></span></div><div class="progressmeta"><span>O‘quv rejang</span><b id="progressLabel">0% bajarildi</b></div></section>
+<div class="sectionhead"><h3>Fanlaring</h3><small>5 ta yo‘nalish</small></div>
+<section class="subjects">
+<button class="subject math" onclick="openSubject('Asosiy matematika')"><span class="emoji">📐</span><b>Matematika</b><small>Asosiy fan · 93 ball · 30 savol</small></button>
+<button class="subject english" onclick="openSubject('Ingliz tili')"><span class="emoji">🇬🇧</span><b>Ingliz tili</b><small>Asosiy fan · 63 ball · 30 savol</small></button>
+<button class="subject comp" onclick="openSubject('Majburiy matematika')"><span class="emoji">🔢</span><b>Majburiy matematika</b><small>Majburiy fan · 11 ball · 10 savol</small></button>
+<button class="subject history" onclick="openSubject('Tarix')"><span class="emoji">🏛</span><b>Tarix</b><small>Majburiy fan · 11 ball · 10 savol</small></button>
+<button class="subject native wide" onclick="openSubject('Ona tili')"><span class="emoji">✍️</span><b>Ona tili</b><small>Majburiy fan · 11 ball · 10 savol</small></button></section>
+<section class="actions"><button class="action primary" onclick="openSubjectAction('study')">🚀 Darsni boshlash</button><button class="action" onclick="openSubjectAction('tests')">📝 Test ishlash</button><button class="action" onclick="showStats()">📊 Natijalarim</button></section></main>
+<section id="subjectPanel" class="panel"><div class="eyebrow">FAN BO‘LIMI</div><h3 id="subjectTitle"></h3><p id="subjectScore"></p><button class="action primary" style="width:100%;margin-top:10px" onclick="openSubjectAction('study')">📚 Darslarni ochish</button><button class="action primary" style="width:100%;margin-top:10px" onclick="openSubjectAction('tests')">📝 Shu fandan to‘liq test</button><button class="action" style="width:100%;margin-top:10px" onclick="openAssistant()">🤖 Shu fan bo‘yicha AI ustoz</button><button class="action" style="width:100%;margin-top:10px" onclick="goHome()">← Orqaga</button></section>
+<section id="study" class="panel"><h3 id="studyTitle">📚 Darslar</h3><p id="studyDesc" class="muted"></p><div id="lessonList"></div><button class="action" style="width:100%;margin-top:15px" onclick="goHome()">← Bosh sahifa</button></section>
+<section id="tests" class="panel"><h3 id="testTitle">📝 Test ishlash</h3><p id="testDesc" class="muted">To‘liq test uchun avval fan tanlang.</p><div id="testArea"></div><button class="action" style="width:100%;margin-top:15px" onclick="goHome()">← Bosh sahifa</button></section>
+<section id="stats" class="panel"><h3>📊 Natijalarim</h3><p class="muted">Bajarilgan darslar va test natijalari.</p><div id="statsContent"></div><button class="action" style="width:100%;margin-top:15px" onclick="goHome()">← Bosh sahifa</button></section>
+<section id="assistant" class="panel assistant-panel"><div class="assistant-head"><div class="assistant-avatar">🤖</div><div><b>ZIP AI YORDAMCHI</b><small><span class="online-dot"></span>Shaxsiy ta’lim yordamchisi</small></div></div><div class="assistant-body"><div class="assistant-intro"><b>Salom! Men ZIP AI yordamchiman 👋</b><p>Fanlarni o‘rganish, murakkab mavzularni tushunish va masalalar ustida ishlashda yordam beraman.</p></div>
+<div class="assistant-tools"><button class="assistant-chip" onclick="assistantPrompt('Matematikani noldan o‘rgatishni boshlaymiz.')">📐 Matematikani o‘rganish</button><button class="assistant-chip" onclick="assistantPrompt('Ingliz tilini noldan o‘rgatishni boshlaymiz.')">🇬🇧 Ingliz tilini o‘rganish</button><button class="assistant-chip" onclick="assistantPrompt('Menga mavzuni sodda qilib tushuntir.')">🧠 Mavzuni tushuntirish</button><button class="assistant-chip" onclick="assistantPrompt('BMBA imtihon uslubida mashq savollari tuzib ber.')">📝 Imtihonga tayyorgarlik</button></div>
+<div class="sectionhead" style="margin:8px 2px 10px"><h3 style="font-size:15px">Suhbat</h3><small>AI chat</small></div><div id="chatLog" class="chat-log" aria-live="polite"><div class="chat-msg ai">Qaysi fandan boshlaymiz? Savolingni pastga yozishing mumkin.</div></div>
+<div class="chat-compose"><textarea id="assistantInput" rows="1" maxlength="2000" placeholder="Savolingni shu yerga yoz..." onkeydown="assistantEnter(event)"></textarea><button class="chat-send" onclick="sendAssistantMessage()">➤</button></div><div class="assistant-disclaimer">AI javoblari ZIP TEACHER AI serveri orqali olinadi.</div></div></section>
+<p class="note">ZIP TEACHER AI · Shaxsiy ta’lim platformasi</p></div>
+<div class="bottom"><nav class="nav"><button class="active" onclick="goHome(this)"><span>⌂</span>Bosh sahifa</button><button onclick="openNavStudy(this)"><span>▤</span>Darslar</button><button onclick="openNavTests(this)"><span>☑️</span>Testlar</button><button onclick="showStats(this)"><span>◉</span>Natijalar</button><button onclick="openAssistant(this)"><span>🤖</span>Yordamchi</button></nav></div>
 <script>
-  // ZIP TEACHER AI — MINI APP
+const API_URL="/api/chat";
+let tg=window.Telegram?.WebApp||null;
+function getTelegramWebApp(){
+    tg=window.Telegram?.WebApp||tg;
+    if(tg){try{tg.ready();tg.expand()}catch(e){}}
+    return tg;
+}
+getTelegramWebApp();
+const SUBJECTS={
+"Asosiy matematika":{api:"Matematika asosiy fan",score:93,count:30,emoji:"📐",topics:[
+"Sonlar: natural, butun, ratsional va haqiqiy sonlar","Bo‘linish belgilari, tub va murakkab sonlar","Oddiy kasrlar va ular ustida amallar","O‘nli kasrlar va davriy kasrlar","Foiz, nisbat va proporsiya","Darajalar va ildizlar","Algebraik ifodalar va formulalar","Chiziqli tenglamalar va tenglamalar sistemasi","Kvadrat tenglamalar","Tengsizliklar va ularning sistemalari","Ko‘phadlar va ko‘paytuvchilarga ajratish","Funksiya tushunchasi va grafiklar","Chiziqli va kvadratik funksiyalar","Ketma-ketliklar va progressiyalar","Matnli masalalar va harakat masalalari","Modul qatnashgan ifodalar va tenglamalar","Ko‘rsatkichli va logarifmik ifodalar","Trigonometriya asoslari","Uchburchaklar va ularning xossalari","To‘rtburchaklar va ko‘pburchaklar","Aylana va doira","Yuza, perimetr va hajm","Prizma, piramida, silindr, konus va shar","Koordinatalar va vektorlar","Analitik geometriya elementlari","Kombinatorika va ehtimollik","Statistika va ma’lumotlar tahlili","Aralash algebraik va geometrik masalalar"]},
+"Ingliz tili":{api:"Ingliz tili",score:63,count:30,emoji:"🇬🇧",topics:[
+"Parts of speech: nouns, pronouns, adjectives, adverbs","Articles: a, an, the and zero article","Present Simple and Present Continuous","Past Simple and Past Continuous","Present Perfect and Past Perfect","Future forms and be going to","Modal verbs","Passive voice","Conditionals: zero, first, second and third","Reported speech","Gerunds and infinitives","Relative clauses","Prepositions of time, place and movement","Comparatives and superlatives","Quantifiers and determiners","Subject–verb agreement","Question forms and question tags","Phrasal verbs and collocations","Word formation: prefixes and suffixes","Linking words and conjunctions","Vocabulary: education and work","Vocabulary: science, technology and environment","Vocabulary: health, travel and society","Reading comprehension: main idea and details","Reading: inference and reference words","Cloze tests and contextual vocabulary","Sentence completion","Error identification","Text coherence and paragraph order","Mixed grammar and vocabulary revision"]},
+"Majburiy matematika":{api:"Matematika majburiy fan",score:11,count:10,emoji:"🔢",topics:[
+"Natural sonlar va to‘rt amal","Butun sonlar va amallar tartibi","Oddiy va o‘nli kasrlar","Foiz va kundalik hisob-kitoblar","Nisbat va proporsiya","Sodda tenglamalar","Matnli masalalar","Uzunlik, massa, vaqt va birliklar","Perimetr, yuza va hajm","Jadval, diagramma va sodda ehtimollik"]},
+"Tarix":{api:"O‘zbekiston tarixi va jahon tarixi",score:11,count:10,emoji:"🏛",topics:[
+"Qadimgi dunyo tarixi va ilk sivilizatsiyalar","O‘zbekiston hududidagi qadimgi davlatlar","Ahamoniylar, Yunon-Baqtriya va Kushon davlati","Ilk o‘rta asrlar va turkiy davlatlar","Arablar istilosi va islom madaniyati","Somoniylar, Qoraxoniylar va Xorazmshohlar","Mo‘g‘ullar istilosi va Jaloliddin Manguberdi","Amir Temur va Temuriylar davri","Xonliklar davri va Rossiya imperiyasi istilosi","Jadidchilik, sovet davri va O‘zbekiston mustaqilligi"]},
+"Ona tili":{api:"Ona tili va savodxonlik",score:11,count:10,emoji:"✍️",topics:[
+"Fonetika: tovushlar va harflar","Unli va undosh tovushlar, tovush o‘zgarishlari","Imlo qoidalari va talaffuz me’yorlari","Leksikologiya: sinonim, antonim va omonim","So‘z tarkibi va so‘z yasalishi","Mustaqil so‘z turkumlari","Yordamchi so‘zlar va undovlar","So‘z birikmasi va gap bo‘laklari","Sodda va qo‘shma gaplar, tinish belgilari","Matn, uslubiyat va nutq madaniyati"]}
+};
+let selectedDisplay="",stats=readStore("zip_stats",{}),completed=readStore("zip_completed",{}),activeQuiz=null,busy=false;
+function readStore(k,f){try{return JSON.parse(localStorage.getItem(k))||f}catch(e){return f}}
+function persist(){localStorage.setItem("zip_stats",JSON.stringify(stats));localStorage.setItem("zip_completed",JSON.stringify(completed));updateProgress()}
+function updateProgress(){let total=Object.values(SUBJECTS).reduce((n,s)=>n+s.topics.length,0),done=Object.values(completed).reduce((n,a)=>n+(Array.isArray(a)?a.length:0),0),pct=Math.round(done/total*100);document.getElementById("overallProgress").style.width=pct+"%";document.getElementById("progressLabel").textContent=pct+"% bajarildi"}
+function hideAll(){document.getElementById("home").style.display="none";["subjectPanel","study","tests","stats","assistant"].forEach(id=>document.getElementById(id).classList.remove("active"))}
+function setActive(btn){document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));if(btn)btn.classList.add("active")}
+function goHome(btn){hideAll();document.getElementById("home").style.display="block";setActive(btn||document.querySelector(".nav button:first-child"));window.scrollTo({top:0,behavior:"smooth"})}
+function showPanel(id,btn){hideAll();document.getElementById(id).classList.add("active");if(btn)setActive(btn);window.scrollTo({top:0,behavior:"smooth"})}
+function openSubject(name){selectedDisplay=name;let s=SUBJECTS[name];hideAll();document.getElementById("subjectPanel").classList.add("active");document.getElementById("subjectTitle").textContent=s.emoji+" "+name;document.getElementById("subjectScore").textContent=s.score+" ball · "+s.count+" ta imtihon savoli · BMBA dasturi yo‘nalishi";window.scrollTo({top:0,behavior:"smooth"})}
+function openSubjectAction(a){if(!selectedDisplay){alert("Avval kerakli fanni tanlang.");return}if(a==="study")openLessons();else startFullTest()}
+function openNavStudy(btn){
+if(!selectedDisplay){goHome();setActive(btn);alert("Avval bosh sahifadan fan tanlang.");return}
+openLessons();setActive(btn)
+}
+function openNavTests(btn){
+if(!selectedDisplay){goHome();setActive(btn);alert("Avval bosh sahifadan fan tanlang.");return}
+startFullTest();setActive(btn)
+}
 
-  const API_URL =
-    "https://average-from-demonstration-ought.trycloudflare.com/api/chat";
+function openLessons(){showPanel("study");let s=SUBJECTS[selectedDisplay];document.getElementById("studyTitle").textContent="📚 "+selectedDisplay+" — darslar";document.getElementById("studyDesc").textContent="Mavzular BMBA fan dasturi yo‘nalishlariga mos tartiblangan. Har bir mavzuni o‘rganib, mavzuli testni bajaring.";let list=document.getElementById("lessonList");list.innerHTML="";s.topics.forEach((topic,i)=>{let card=document.createElement("div");card.className="topic-card";let b=document.createElement("b");b.textContent=(i+1)+". "+topic;let tag=document.createElement("span");tag.className="tag";tag.textContent=(completed[selectedDisplay]||[]).includes(i)?"✓ Bajarilgan":"Dars + mavzuli test";let btn=document.createElement("button");btn.className="action primary";btn.style.width="100%";btn.style.marginTop="10px";btn.textContent="📖 Darsni o‘rganish";btn.onclick=()=>generateLesson(i);card.append(b,tag,btn);list.append(card)})}
+async function apiAsk(message,subject,mode){
+let app=getTelegramWebApp();
+let initData=app?.initData||"";
+if(!initData)throw Error("TELEGRAM DEBUG: Telegram="+Boolean(window.Telegram)+"; WebApp="+Boolean(app)+"; initData uzunligi="+initData.length+"; platform="+(app?.platform||"noma'lum")+"; version="+(app?.version||"noma'lum"));
+let r=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({initData:initData,message,subject:subject||"",mode:mode||"study"})});
+let d;try{d=await r.json()}catch(e){throw Error("Server noto'g'ri javob qaytardi.")}
+if(!r.ok)throw Error(d.error||"Server bilan bog'lanishda xatolik.");
+return d.answer||d.response||"";
+}
+function markDone(i){if(!completed[selectedDisplay])completed[selectedDisplay]=[];if(!completed[selectedDisplay].includes(i))completed[selectedDisplay].push(i);persist()}
 
-  const tg = window.Telegram && window.Telegram.WebApp;
+function cleanLessonText(text){
+    return String(text || "")
+        .replace(/^#{1,6}\s*/gm, "")
+        .replace(/\*\*(.*?)\*\*/g, "$1")
+        .replace(/^\s*[-*_]{3,}\s*$/gm, "")
+        .replace(/\$\$?/g, "")
+        .trim();
+}
 
-  let selectedSubject = "Umumiy ta'lim";
-  let isSending = false;
+function renderLessonText(text){
+    let safe = cleanLessonText(text)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
 
-  if (tg) {
-    tg.ready();
-    tg.expand();
+    safe = safe.replace(/(-?\d+)\s*\/\s*(\d+)/g,
+        '<span style="display:inline-flex;vertical-align:middle;flex-direction:column;text-align:center;line-height:1.2;margin:2px 3px;font-size:1em"><span style="border-bottom:1px solid currentColor;padding:0 4px 2px">$1</span><span style="padding:2px 4px 0">$2</span></span>'
+    );
+
+    return safe.replace(/\r?\n/g, "<br>");
+}
+
+async function generateLesson(i){
+    let topic = SUBJECTS[selectedDisplay].topics[i];
+    let list = document.getElementById("lessonList");
+
+    list.innerHTML = '<p class="loading">ZIP AI dars tayyorlamoqda...</p>';
+
+    let prompt = `Sen ZIP TEACHER AI platformasining tajribali o'qituvchisisan.
+
+Fan: ${selectedDisplay}
+Mavzu: ${topic}
+
+MUHIM TALABLAR:
+1. Faqat sodda va to'g'ri o'zbek tilida yoz.
+2. Markdown belgilarini ishlatma.
+3. LaTeX kodlarini ishlatma.
+4. Kasrlarni oddiy yozuvda yoz: 5/3, -5/3.
+5. Har bir matematik hisobni qayta tekshir.
+6. Misollarda shart, yechim va javob bir-biriga mos bo'lsin.
+7. Noto'g'ri yoki qarama-qarshi qoida yozma.
+8. Faqat shu mavzuga oid ma'lumot ber.
+9. Darsni to'liq yakunla, jumlalarni yarimta qoldirma.
+
+DARS TARTIBI:
+Mavzu nomi
+Mavzuning maqsadi
+Asosiy tushunchalar
+Qoidalar va formulalar
+Uchta bosqichma-bosqich ishlangan misol
+Har bir misolning tekshiruvi
+Ko'p uchraydigan xatolar
+Qisqa xulosa
+Uchta mustaqil mashq
+
+MATEMATIKA:
+- Har bir hisobni bosqichma-bosqich ko'rsat.
+- Kasrlar, manfiy sonlar va formulalarni tekshir.
+- Sonlar to'plamida -5/3 ratsional va haqiqiy, lekin butun va natural emas.
+- 0 butun, ratsional va haqiqiy son; natural sonlar tarkibiga kiritilishi ishlatilayotgan ta'rifga bog'liq. Ushbu darsda 0 natural emas deb ol.
+
+INGLIZ TILI:
+- Grammatikani o'zbek tilida tushuntir.
+- Inglizcha misollarning tarjimasini ber.
+
+Darsni to'liq, tartibli va o'quvchi daftariga ko'chira oladigan shaklda yoz.`;
 
     try {
-      tg.setHeaderColor("#071126");
-      tg.setBackgroundColor("#071126");
-    } catch (error) {
-      console.log("Telegram rang sozlamasi mavjud emas");
-    }
-  }
-
-  function showPage(pageId) {
-    document.querySelectorAll(".page").forEach(page => {
-      page.classList.remove("active");
-    });
-
-    const page = document.getElementById(pageId);
-
-    if (page) {
-      page.classList.add("active");
-    }
-  }
-
-  function navigate(pageId, button) {
-    showPage(pageId);
-
-    document.querySelectorAll(".nav-item").forEach(item => {
-      item.classList.remove("active");
-    });
-
-    if (button) {
-      button.classList.add("active");
-    }
-  }
-
-  function openSubject(subject) {
-    selectedSubject = subject;
-
-    document.getElementById("subjectTitle").textContent = subject;
-
-    showPage("subjectPage");
-  }
-
-  function openAssistant(subject, button) {
-    selectedSubject = subject || "Umumiy ta'lim";
-
-    document.getElementById("chatSubject").textContent =
-      "Fan: " + selectedSubject;
-
-    showPage("assistantPage");
-
-    document.querySelectorAll(".nav-item").forEach(item => {
-      item.classList.remove("active");
-    });
-
-    if (button) {
-      button.classList.add("active");
-    }
-  }
-
-  function addMessage(text, type) {
-    const chatBox = document.getElementById("chatBox");
-
-    const message = document.createElement("div");
-
-    message.className = "message " + type;
-    message.textContent = text;
-
-    chatBox.appendChild(message);
-
-    chatBox.scrollTop = chatBox.scrollHeight;
-
-    return message;
-  }
-
-  async function sendAssistantMessage() {
-    if (isSending) return;
-
-    const input = document.getElementById("messageInput");
-    const sendBtn = document.getElementById("sendBtn");
-
-    const message = input.value.trim();
-
-    if (!message) return;
-
-    if (!tg || !tg.initData) {
-      addMessage(
-        "Telegram Mini App orqali oching. Brauzerda Telegram avtorizatsiyasi mavjud emas.",
-        "ai"
-      );
-      return;
-    }
-
-    addMessage(message, "user");
-
-    input.value = "";
-
-    const loadingMessage = addMessage("ZIP AI javob tayyorlamoqda...", "ai");
-
-    isSending = true;
-    sendBtn.disabled = true;
-    sendBtn.textContent = "...";
-
-    try {
-      const response = await fetch(API_URL, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          initData: tg.initData,
-          message: message,
-          subject: selectedSubject
-        })
-      });
-
-      let data;
-
-      try {
-        data = await response.json();
-      } catch {
-        throw new Error("Serverdan noto‘g‘ri javob keldi.");
-      }
-
-      if (!response.ok) {
-        throw new Error(
-          data.error || data.message || "Server xatoligi: " + response.status
+        let answer = await apiAsk(
+            prompt,
+            SUBJECTS[selectedDisplay].api,
+            "lesson"
         );
-      }
 
-      const answer =
-        data.answer ||
-        data.response ||
-        data.reply ||
-        data.message;
+        list.innerHTML = "";
 
-      if (!answer || typeof answer !== "string") {
-        throw new Error("AI javobi topilmadi. Server javob formatini tekshirish kerak.");
-      }
+        let h = document.createElement("h3");
+        h.textContent = "Mavzu: " + topic;
 
-      loadingMessage.textContent = answer;
+        let tag = document.createElement("span");
+        tag.className = "tag";
+        tag.textContent = "AI dars | O'quv dasturi yo'nalishiga mos";
 
-    } catch (error) {
-      loadingMessage.textContent =
-        "Xatolik: " + error.message +
-        "\n\nServer ishlayotganini va internet aloqasini tekshiring.";
-    } finally {
-      isSending = false;
-      sendBtn.disabled = false;
-      sendBtn.textContent = "➤";
-      input.focus();
+        let content = document.createElement("div");
+        content.className = "content";
+        content.innerHTML = renderLessonText(answer);
+
+        let quiz = document.createElement("button");
+        quiz.className = "action primary";
+        quiz.style.width = "100%";
+        quiz.style.marginTop = "15px";
+        quiz.textContent = "Shu mavzudan test ishlash";
+        quiz.onclick = () => startTopicQuiz(i);
+
+        let back = document.createElement("button");
+        back.className = "small-btn";
+        back.textContent = "Mavzularga qaytish";
+        back.onclick = openLessons;
+
+        list.append(h, tag, content, quiz, back);
+
+    } catch(e) {
+        list.innerHTML = "";
+        let error = document.createElement("p");
+        error.textContent = "Darsni yuklashda xatolik: " + e.message;
+        list.append(error);
+
+        let back = document.createElement("button");
+        back.className = "small-btn";
+        back.textContent = "Mavzularga qaytish";
+        back.onclick = openLessons;
+        list.append(back);
     }
-  }
-</script>
+}
 
-</body>
-</html>
+function parseJSON(raw){
+    if (raw && typeof raw === "object") return raw;
+
+    let text = String(raw || "").trim();
+    text = text.replace(/^```(?:json)?\s*/i, "");
+    text = text.replace(/\s*```$/i, "");
+
+    try {
+        return JSON.parse(text);
+    } catch (e) {
+        const start = text.indexOf("{");
+        const end = text.lastIndexOf("}");
+        if (start !== -1 && end > start) {
+            return JSON.parse(text.slice(start, end + 1));
+        }
+        throw new Error("AI javobidan JSON ma'lumotini ajratib bo'lmadi.");
+    }
+}
+
+async function generateQuestions(subject,topic,count){let s=SUBJECTS[subject],prompt=`Sen O‘zbekiston BMBA kirish imtihonlariga tayyorlovchi test tuzuvchisan. Fan: ${subject}. ${topic?"Faqat ushbu mavzu: "+topic+".":"Fan dasturining turli mavzularini qamrab ol."} ${count} ta original, sifatli, 4 variantli test tuz. Har savolda bitta aniq to‘g‘ri javob bo‘lsin. Imtihon darajasini saqla. Rasmiy BMBA savollarini ko‘chirma va o‘zing tuzgan savollarni rasmiy deb atama. Faqat JSON qaytar: {"questions":[{"q":"savol","options":["A","B","C","D"],"answer":0,"explanation":"izoh"}]}. answer 0–3 indeks.`;let raw=await apiAsk(prompt,s.api,"test"),data=parseJSON(raw);if(!Array.isArray(data.questions))throw Error("AI testni to‘g‘ri formatda qaytarmadi.");return data.questions.map(q=>({q:String(q.q||""),options:q.options||[],answer:Number(q.answer),explanation:String(q.explanation||"Izoh berilmagan.")})).filter(q=>q.q&&q.options.length===4&&q.answer>=0&&q.answer<4)}
+async function startTopicQuiz(i){let topic=SUBJECTS[selectedDisplay].topics[i];showPanel("tests");document.getElementById("testTitle").textContent="📝 "+selectedDisplay+" — mavzuli test";document.getElementById("testDesc").textContent=topic+" · 5 ta savol";document.getElementById("testArea").innerHTML='<p class="loading">Savollar tayyorlanmoqda...</p>';try{beginQuiz(await generateQuestions(selectedDisplay,topic,5),{type:"topic",index:i})}catch(e){document.getElementById("testArea").textContent="⚠️ "+e.message}}
+async function startFullTest(){if(!selectedDisplay){showPanel("tests");document.getElementById("testDesc").textContent="To‘liq test uchun bosh sahifadan fan tanlang.";return}let s=SUBJECTS[selectedDisplay],area=document.getElementById("testArea");showPanel("tests");document.getElementById("testTitle").textContent="📝 "+selectedDisplay+" — to‘liq sinov";document.getElementById("testDesc").textContent=s.count+" ta savol · "+s.score+" ballgacha · AI yaratgan imtihon mashqi";area.innerHTML='<p class="loading">Savollar 5 tadan tayyorlanmoqda. Biroz kuting...</p>';try{let qs=[];while(qs.length<s.count){let batch=Math.min(5,s.count-qs.length),part=await generateQuestions(selectedDisplay,"",batch);if(!part.length)throw Error("Savollar yaratilmadi.");qs=qs.concat(part)}beginQuiz(qs.slice(0,s.count),{type:"full"})}catch(e){area.innerHTML="";let p=document.createElement("p");p.textContent="⚠️ "+e.message;let b=document.createElement("button");b.className="small-btn";b.textContent="Qayta urinish";b.onclick=startFullTest;area.append(p,b)}}
+function beginQuiz(questions,meta){activeQuiz={questions,meta,index:0,correct:0,answers:[]};renderQuestion()}
+function renderQuestion(){let z=activeQuiz;if(!z)return;let area=document.getElementById("testArea"),q=z.questions[z.index];area.innerHTML="";let h=document.createElement("h3");h.textContent="Savol "+(z.index+1)+" / "+z.questions.length;let tag=document.createElement("span");tag.className="tag";tag.textContent="DTM/BMBA formatiga mos yaratilgan mashq";let p=document.createElement("p");p.textContent=q.q;area.append(h,tag,p);q.options.forEach((opt,i)=>{let b=document.createElement("button");b.className="choice";b.textContent=String.fromCharCode(65+i)+") "+opt;b.onclick=()=>chooseAnswer(i);area.append(b)})}
+function chooseAnswer(choice){let z=activeQuiz,q=z.questions[z.index],right=choice===q.answer;if(right)z.correct++;z.answers.push({choice,right});let area=document.getElementById("testArea");area.querySelectorAll(".choice").forEach((b,i)=>{b.disabled=true;if(i===q.answer)b.classList.add("correct");if(i===choice&&!right)b.classList.add("wrong")});let box=document.createElement("div");box.className="topic-card";let title=document.createElement("b");title.textContent=right?"✅ To‘g‘ri javob!":"❌ Noto‘g‘ri javob";let p=document.createElement("p");p.textContent="To‘g‘ri javob: "+q.options[q.answer]+". "+q.explanation;let next=document.createElement("button");next.className="action primary";next.style.width="100%";next.textContent=z.index===z.questions.length-1?"Natijani ko‘rish":"Keyingi savol →";next.onclick=()=>{z.index++;if(z.index<z.questions.length)renderQuestion();else finishQuiz()};box.append(title,p,next);area.append(box)}
+function finishQuiz(){let z=activeQuiz,area=document.getElementById("testArea"),total=z.questions.length,pct=Math.round(z.correct/total*100);area.innerHTML="";let h=document.createElement("h3");h.textContent="Test yakunlandi!";let p=document.createElement("p");p.textContent="Natija: "+z.correct+" / "+total+" ("+pct+"%)";let tag=document.createElement("span");tag.className="tag";tag.textContent=pct>=80?"A’lo natija":pct>=60?"Yaxshi natija":"Yana mashq qilish kerak";area.append(h,p,tag);if(z.meta.type==="topic")markDone(z.meta.index);let name=selectedDisplay;if(!stats[name])stats[name]={attempts:0,best:0,last:0};stats[name].attempts++;stats[name].last=pct;stats[name].best=Math.max(stats[name].best,pct);persist();let review=document.createElement("div");review.className="topic-card";let rh=document.createElement("b");rh.textContent="📋 Javoblar tahlili";review.append(rh);z.questions.forEach((q,i)=>{let item=document.createElement("p");item.textContent=(i+1)+". "+q.q+"\nSening javobing: "+q.options[z.answers[i].choice]+"\nTo‘g‘ri javob: "+q.options[q.answer]+"\n"+(z.answers[i].right?"✓ To‘g‘ri":"✗ Xato")+" — "+q.explanation;review.append(item)});area.append(review);let again=document.createElement("button");again.className="action primary";again.style.width="100%";again.textContent="🔄 Yana test ishlash";again.onclick=()=>z.meta.type==="topic"?startTopicQuiz(z.meta.index):startFullTest();let back=document.createElement("button");back.className="small-btn";back.textContent="📚 Darslarga qaytish";back.onclick=openLessons;area.append(again,back)}
+function showStats(btn){showPanel("stats",btn);let box=document.getElementById("statsContent");box.innerHTML="";let any=false;Object.keys(SUBJECTS).forEach(name=>{let s=stats[name],done=(completed[name]||[]).length,card=document.createElement("div");card.className="topic-card";let b=document.createElement("b");b.textContent=SUBJECTS[name].emoji+" "+name;let p=document.createElement("p");p.textContent=s?"Urinishlar: "+s.attempts+" · Oxirgi: "+s.last+"% · Eng yaxshi: "+s.best+"%":"Hozircha test natijasi yo‘q";let d=document.createElement("p");d.className="muted";d.textContent="Bajarilgan mavzular: "+done+" / "+SUBJECTS[name].topics.length;card.append(b,p,d);box.append(card);if(s||done)any=true});if(!any)box.innerHTML='<p class="muted">Hozircha natijalar yo‘q. Dars yoki testni boshlang.</p>'}
+function openAssistant(btn){hideAll();document.getElementById("assistant").classList.add("active");if(btn)setActive(btn);window.scrollTo({top:0,behavior:"smooth"})}
+function addChatMessage(text,type){let log=document.getElementById("chatLog"),msg=document.createElement("div");msg.className="chat-msg "+type;msg.textContent=text;log.append(msg);log.scrollTop=log.scrollHeight;return msg}
+function assistantPrompt(text){openAssistant(document.querySelector(".nav button:last-child"));document.getElementById("assistantInput").value=text}
+function assistantEnter(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendAssistantMessage()}}
+async function sendAssistantMessage(){let input=document.getElementById("assistantInput"),button=document.querySelector(".chat-send"),message=input.value.trim();if(!message||busy)return;if(!tg||!tg.initData){addChatMessage("Telegram tasdiqlash ma’lumoti topilmadi. Ilovani Telegram ichidan oching.","ai");return}addChatMessage(message,"user");input.value="";let waiting=addChatMessage("🧠 ZIP AI javob tayyorlamoqda...","ai");busy=true;button.disabled=true;input.disabled=true;try{waiting.textContent=await apiAsk(message,selectedDisplay?SUBJECTS[selectedDisplay].api:"","chat")||"AI javob qaytarmadi."}catch(e){waiting.textContent="⚠️ "+e.message}finally{busy=false;button.disabled=false;input.disabled=false;input.focus()}}
+updateProgress();
+</script></body></html>
